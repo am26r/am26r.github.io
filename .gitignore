@@ -1,0 +1,23 @@
+# Fichiers source / temp (à ne pas exposer publiquement)
+_cv.html
+_fiche_revision.html
+_cv_temp.pdf
+CV-Enzo-Mezair-v2.docx
+
+# Fiche de révision (perso, pas pour le site public)
+Fiche-Revision-Oral-E5*.pdf
+Fiche_Revision_BTS_SIO_Cybersecurite.docx
+
+# Outils & système
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Sauvegardes Office
+~$*
+*.tmp
+
+# Logs
+*.log

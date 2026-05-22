@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== SEO & META ===== -->
+  <title>Enzo Mezair · Technicien Systèmes & Réseaux · BTS SIO SISR</title>
+  <meta name="description" content="Portfolio d'Enzo Mezair, technicien systèmes et réseaux, candidat au BTS SIO SISR session 2026. Projets en infrastructure, déploiement, cybersécurité et administration réseau." />
+  <meta name="author" content="Enzo Mezair" />
+  <meta name="keywords" content="Enzo Mezair, BTS SIO, SISR, technicien systèmes, réseaux, cybersécurité, GLPI, FOG Project, Active Directory, VMware, pfSense" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Enzo Mezair · Technicien Systèmes & Réseaux" />
+  <meta property="og:description" content="Portfolio professionnel : infrastructure, déploiement, administration système et cybersécurité. Candidat BTS SIO SISR — Session 2026." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Enzo Mezair · Portfolio BTS SIO SISR" />
+  <meta name="twitter:description" content="Technicien Systèmes & Réseaux — projets concrets en infrastructure et cybersécurité." />
+
+  <!-- ===== POLICES GOOGLE FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ===== STYLES ===== -->
+  <style>
+    /* ============================================
+       VARIABLES — facile à modifier
+       ============================================ */
+    :root {
+      --bg: #0a0c0f;
+      --bg-soft: #11151a;
+      --bg-card: #0f1318;
+      --border: #1b2129;
+      --border-strong: #2a3340;
+      --text: #d8dee6;
+      --text-dim: #8a95a3;
+      --text-mute: #5b6573;
+      --accent: #00e5a0;
+      --accent-dim: rgba(0, 229, 160, 0.15);
+      --accent-glow: rgba(0, 229, 160, 0.35);
+      --danger: #ff5577;
+      --font-mono: 'Share Tech Mono', monospace;
+      --font-body: 'Syne', sans-serif;
+      --radius: 6px;
+      --max-width: 1200px;
+    }
+
+    /* ============================================
+       RESET / BASE
+       ============================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Grille subtile en arrière-plan */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(rgba(0, 229, 160, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 160, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Effet vignette douce */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at center, transparent 0%, var(--bg) 90%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity .2s; }
+    a:hover { opacity: .8; }
+
+    img { max-width: 100%; display: block; }
+
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* ============================================
+       UTILITAIRES
+       ============================================ */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      padding: 100px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .section-label::before { content: '// '; opacity: .6; }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--text);
+      margin-bottom: 60px;
+      letter-spacing: 1px;
+    }
+
+    .section-title .accent { color: var(--accent); }
+
+    /* ============================================
+       NAVIGATION
+       ============================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10, 12, 15, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: all .3s;
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: 1px;
+    }
+
+    .nav-logo .bracket { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      transition: color .2s;
+      position: relative;
+    }
+
+    .nav-links a::before {
+      content: '> ';
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); opacity: 1; }
+    .nav-links a:hover::before { opacity: 1; }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      transition: all .3s;
+    }
+
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ============================================
+       SECTION : HERO
+       ============================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+    }
+
+    .hero-prompt {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeIn .5s .2s forwards;
+    }
+
+    .hero-prompt::before { content: '$ '; opacity: .6; }
+
+    .hero-title {
+      font-family: var(--font-mono);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      color: var(--text);
+      letter-spacing: 2px;
+      min-height: 1.2em;
+    }
+
+    .typed-text { color: var(--text); }
+    .cursor {
+      display: inline-block;
+      width: 12px;
+      height: 1em;
+      background: var(--accent);
+      vertical-align: text-bottom;
+      margin-left: 4px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--accent);
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+      opacity: 0;
+      animation: fadeIn .6s 1s forwards;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      max-width: 720px;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeIn .6s 1.2s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeIn .6s 1.4s forwards;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all .25s;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 24px var(--accent-glow);
+      opacity: 1;
+    }
+
+    .btn.btn-ghost {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn.btn-ghost:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+      box-shadow: none;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      padding: 8px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 100px;
+      background: var(--accent-dim);
+      opacity: 0;
+      animation: fadeIn .6s 1.6s forwards;
+    }
+
+    .badge-status .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .6; transform: scale(1.3); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================
+       SECTION : À PROPOS
+       ============================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-dim);
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+    }
+
+    .about-text strong { color: var(--text); font-weight: 600; }
+
+    .company-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 28px;
+      border-radius: var(--radius);
+      position: relative;
+    }
+
+    .company-card::before {
+      content: '// ENTREPRISE';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      background: var(--bg);
+      padding: 0 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .company-card h3 {
+      font-family: var(--font-mono);
+      color: var(--text);
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .company-card dl {
+      display: grid;
+      gap: 12px;
+    }
+
+    .company-card .row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .company-card dt {
+      font-family: var(--font-mono);
+      color: var(--text-mute);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .company-card dd { color: var(--text); }
+
+    /* ============================================
+       SECTION : COMPÉTENCES
+       ============================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: var(--radius);
+      transition: all .25s;
+    }
+
+    .skill-group:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 229, 160, 0.08);
+    }
+
+    .skill-group-title {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-group-title::before {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text);
+      border-radius: 4px;
+      transition: all .2s;
+    }
+
+    .tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* ============================================
+       SECTION : PROJETS
+       ============================================ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 32px;
+      border-radius: var(--radius);
+      position: relative;
+      transition: all .3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 229, 160, 0.1);
+    }
+
+    .project-num {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .project-title {
+      font-family: var(--font-mono);
+      color: var(--text);
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+    }
+
+    .project-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 100px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    .project-context {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .project-context::before { content: '> '; color: var(--accent); font-style: normal; }
+
+    .project-actions {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .project-actions li {
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 6px 0 6px 22px;
+      position: relative;
+    }
+
+    .project-actions li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .project-result {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--accent);
+      padding: 12px 16px;
+      background: var(--accent-dim);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .project-result::before { content: '✓ '; font-weight: bold; }
+
+    .project-stack {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-mute);
+      letter-spacing: 0.5px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .project-stack::before { content: 'Stack: '; color: var(--accent); }
+
+    .project-place {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-mute);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    .project-place::before { content: '📍 '; }
+
+    /* ============================================
+       SECTION : DÉVELOPPEMENT PRO
+       ============================================ */
+    .dev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .dev-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: var(--radius);
+      transition: all .25s;
+    }
+
+    .dev-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .dev-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      color: var(--accent);
+      display: inline-block;
+      width: 48px;
+      height: 48px;
+      line-height: 48px;
+      text-align: center;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--accent-dim);
+    }
+
+    .dev-card h3 {
+      font-family: var(--font-mono);
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .dev-card p {
+      color: var(--text-dim);
+      font-size: 0.93rem;
+    }
+
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .cert-list li {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--text);
+      padding: 6px 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+    }
+
+    .cert-list li::before { content: '🛡  '; }
+
+    /* ============================================
+       SECTION : CONTACT
+       ============================================ */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .contact-message {
+      font-family: var(--font-mono);
+      color: var(--text);
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .contact-link {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      padding: 14px 28px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text);
+      transition: all .25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 320px;
+      justify-content: center;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+      opacity: 1;
+    }
+
+    .contact-link .label {
+      color: var(--text-mute);
+      font-size: 0.8rem;
+    }
+
+    /* ============================================
+       FOOTER / MENTIONS LÉGALES
+       ============================================ */
+    .footer {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      padding: 60px 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-mono);
+      color: var(--text);
+    }
+
+    .footer-brand .name {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .footer-brand .role {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+    }
+
+    .legal h3 {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .legal h3::before { content: '// '; opacity: .6; }
+
+    .legal p {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+
+    .legal strong {
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-mute);
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .footer-bottom .accent { color: var(--accent); }
+
+    /* ============================================
+       ANIMATIONS SCROLL (IntersectionObserver)
+       ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .section { padding: 70px 0; }
+      .hero { padding: 100px 0 60px; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(10, 12, 15, 0.97);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .3s ease;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.open { max-height: 400px; }
+
+      .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 18px 24px;
+        font-size: 1rem;
+      }
+
+      .nav-toggle { display: flex; }
+
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .btn { width: 100%; justify-content: center; }
+
+      .contact-link { min-width: 100%; }
+      .contact-box { padding: 32px 20px; }
+
+      .company-card .row { grid-template-columns: 1fr; gap: 4px; }
+
+      .project-header { flex-direction: column; align-items: flex-start; }
+
+      .synth-table { font-size: 0.75rem; }
+      .synth-table th, .synth-table td { padding: 8px 6px !important; }
+      .synth-header { grid-template-columns: 1fr !important; }
+    }
+
+    /* ============================================
+       SECTION : TABLEAU DE SYNTHÈSE
+       ============================================ */
+    .synth-intro {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 24px;
+      border-radius: var(--radius);
+      margin-bottom: 28px;
+    }
+
+    .synth-intro p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    .synth-intro strong { color: var(--text); }
+
+    .synth-header {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .synth-header div {
+      padding: 12px 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    .synth-header .key { color: var(--accent); margin-right: 8px; }
+
+    .synth-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      margin-bottom: 24px;
+    }
+
+    .synth-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 900px;
+    }
+
+    .synth-table th, .synth-table td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .synth-table thead th {
+      background: var(--bg-soft);
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: normal;
+      border-bottom: 2px solid var(--accent);
+      text-align: center;
+      cursor: help;
+    }
+
+    .synth-table thead th:first-child,
+    .synth-table thead th:nth-child(2) { text-align: left; }
+
+    .synth-table tbody td:nth-child(n+3) {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+    }
+
+    .synth-table .check { color: var(--accent); font-weight: bold; }
+    .synth-table .uncheck { color: var(--text-mute); opacity: 0.3; }
+
+    .synth-table .section-row td {
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      padding: 14px 10px;
+      border-top: 1px solid var(--accent);
+      border-bottom: 1px solid var(--accent);
+      text-transform: uppercase;
+    }
+
+    .synth-table tbody tr:not(.section-row):hover { background: rgba(0, 229, 160, 0.04); }
+
+    .synth-table .project-name { color: var(--text); font-weight: 600; }
+    .synth-table .project-docs { color: var(--text-mute); font-size: 0.78rem; margin-top: 4px; font-family: var(--font-mono); }
+    .synth-table .period { font-family: var(--font-mono); color: var(--text-dim); font-size: 0.78rem; white-space: nowrap; }
+
+    .synth-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-mute);
+    }
+
+    .synth-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .synth-legend .check-icon { color: var(--accent); font-size: 1rem; }
+
+    .synth-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      padding: 12px 24px;
+      border: 1px solid var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-radius: var(--radius);
+      transition: all .25s;
+      margin-top: 16px;
+    }
+
+    .synth-download:hover {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 24px var(--accent-glow);
+      opacity: 1;
+    }
+
+    /* ============================================
+       SECTION : VEILLE TECHNOLOGIQUE
+       ============================================ */
+    .veille-intro {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 24px;
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+      font-size: 0.98rem;
+      color: var(--text-dim);
+    }
+    .veille-intro strong { color: var(--text); }
+
+    .veille-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .veille-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: var(--radius);
+      transition: all .25s;
+    }
+
+    .veille-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 229, 160, 0.08);
+    }
+
+    .veille-card h3 {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .veille-card h3::before {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .veille-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .veille-card li {
+      color: var(--text);
+      font-size: 0.92rem;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .veille-card li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .veille-card li strong {
+      font-family: var(--font-mono);
+      color: var(--text);
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    .veille-card li .desc {
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .veille-card a {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    /* Sous-titre */
+    .veille-subtitle {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 1rem;
+      letter-spacing: 1px;
+      margin: 32px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .veille-subtitle::before { content: '// '; opacity: .6; }
+
+    /* Tags d'axes thématiques */
+    .veille-themes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .veille-theme {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 4px;
+      transition: all .2s;
+    }
+
+    .veille-theme:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .veille-theme .icon {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    /* Fiche exemple */
+    .veille-example {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+    }
+
+    .veille-example::before {
+      content: '// EXEMPLE_DE_VEILLE_DOCUMENTEE';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      background: var(--bg);
+      padding: 0 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .veille-example-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-mute);
+    }
+
+    .veille-example-meta span {
+      padding: 4px 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+    }
+
+    .veille-example-meta .source { color: var(--accent); border-color: var(--accent); }
+
+    .veille-example h4 {
+      font-family: var(--font-mono);
+      color: var(--text);
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .veille-example-block {
+      margin-bottom: 16px;
+    }
+
+    .veille-example-block strong {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .veille-example-block p {
+      color: var(--text-dim);
+      font-size: 0.93rem;
+    }
+
+    .veille-example-impact {
+      background: var(--accent-dim);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin-top: 16px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .veille-example-impact strong {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================
+       TIMELINE VEILLE
+       ============================================ */
+    .veille-timeline {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 32px;
+    }
+
+    .veille-timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--border-strong) 100%);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 16px 0 20px 24px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -30px;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-date::before { content: '> '; }
+
+    .timeline-title {
+      font-family: var(--font-mono);
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-content {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .timeline-content strong { color: var(--text); }
+
+    .timeline-source {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-mute);
+      padding: 4px 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .timeline-source::before { content: '📄 '; }
+
+    /* Stats veille */
+    .veille-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .veille-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      padding: 20px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .veille-stat .num {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .veille-stat .label {
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ============================================
+       SECTION : PARCOURS (Formation + Expérience)
+       ============================================ */
+    .parcours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .parcours-col h3.veille-subtitle { margin-top: 0; }
+
+    .parcours-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      transition: all .25s;
+    }
+
+    .parcours-item:hover {
+      border-color: var(--accent);
+      transform: translateX(3px);
+      box-shadow: 0 4px 16px rgba(0, 229, 160, 0.08);
+    }
+
+    .parcours-period {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .parcours-period::before { content: '> '; }
+
+    .parcours-title {
+      font-family: var(--font-mono);
+      color: var(--text);
+      font-size: 1.02rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .parcours-place {
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    .parcours-desc {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .parcours-desc ul {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .parcours-desc li {
+      padding: 3px 0 3px 18px;
+      position: relative;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .parcours-desc li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .parcours-cv-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      padding: 12px 24px;
+      border: 1px solid var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-radius: var(--radius);
+      transition: all .25s;
+      margin-top: 16px;
+    }
+
+    .parcours-cv-download:hover {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 24px var(--accent-glow);
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .parcours-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===========================================
+       SECTION : NAVIGATION
+       =========================================== -->
+  <nav class="nav" aria-label="Navigation principale">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo"><span class="bracket">[</span> em.dev <span class="bracket">]</span></a>
+
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#synthese">Synthèse</a></li>
+        <li><a href="#veille">Veille</a></li>
+        <li><a href="#dev">Développement</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===========================================
+       SECTION : HERO
+       =========================================== -->
+  <header class="hero" id="hero">
+    <div class="container">
+      <div class="hero-prompt">whoami</div>
+
+      <h1 class="hero-title">
+        <span class="typed-text" id="typed"></span><span class="cursor"></span>
+      </h1>
+
+      <p class="hero-subtitle">// Technicien Systèmes &amp; Réseaux · BTS SIO SISR</p>
+
+      <p class="hero-tagline">
+        Passionné par l'infrastructure informatique et la cybersécurité, j'ai acquis une expérience concrète en déploiement, administration système et gestion de parc au sein de l'École Albert De Mun (Paris). Candidat au BTS SIO option SISR — Session 2026.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn">▶ Voir mes projets</a>
+        <a href="CV-Enzo-Mezair.pdf" download class="btn btn-ghost">⬇ Télécharger mon CV</a>
+        <a href="mailto:mezairalipro@gmail.com" class="btn btn-ghost">✉ Me contacter</a>
+      </div>
+
+      <div class="badge-status">
+        <span class="dot"></span>
+        Disponible · Session 2026
+      </div>
+    </div>
+  </header>
+
+  <!-- ===========================================
+       SECTION : À PROPOS
+       =========================================== -->
+  <section class="section" id="about">
+    <div class="container">
+      <span class="section-label reveal">À propos</span>
+      <h2 class="section-title reveal">Mon <span class="accent">parcours</span></h2>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Je m'appelle <strong>Enzo Mezair</strong>, technicien systèmes et réseaux en fin de formation BTS SIO SISR.</p>
+
+          <p>Pendant près de deux ans (<strong>août 2023 – août 2025</strong>), j'ai exercé en tant qu'<strong>apprenti chef de projet informatique</strong> au sein de l'École Albert De Mun, un établissement d'enseignement privé d'environ 100 salariés basé à Paris.</p>
+
+          <p>J'y ai pris en charge des projets structurants : mise en place d'une solution de <strong>ticketing GLPI</strong>, déploiement en masse de postes via <strong>FOG Project</strong>, administration <strong>Active Directory</strong> et virtualisation <strong>VMware</strong>.</p>
+
+          <p>Certifié en cybersécurité (<strong>ANSSI</strong>) et sensibilisé au <strong>RGPD</strong>, je poursuis mon développement professionnel avec un projet d'intégration à l'École HED en Suisse.</p>
+        </div>
+
+        <aside class="company-card reveal">
+          <h3>École Albert De Mun</h3>
+          <dl>
+            <div class="row"><dt>Lieu</dt><dd>Paris</dd></div>
+            <div class="row"><dt>Secteur</dt><dd>Enseignement privé · ~100 salariés</dd></div>
+            <div class="row"><dt>Poste</dt><dd>Apprenti chef de projet informatique</dd></div>
+            <div class="row"><dt>Période</dt><dd>28 août 2023 → 10 août 2025</dd></div>
+            <div class="row"><dt>Infra</dt><dd>Windows Server, AD, VMware, GLPI, FOG Project, M365</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================
+       SECTION : PARCOURS (Formation + Expériences)
+       =========================================== -->
+  <section class="section" id="parcours">
+    <div class="container">
+      <span class="section-label reveal">Background</span>
+      <h2 class="section-title reveal">Parcours &amp; <span class="accent">formation</span></h2>
+
+      <div class="parcours-grid">
+
+        <!-- ===== FORMATION ===== -->
+        <div class="parcours-col">
+          <h3 class="veille-subtitle reveal">Formation</h3>
+
+          <div class="parcours-item reveal">
+            <div class="parcours-period">2023 – 2025</div>
+            <div class="parcours-title">BTS Services Informatiques aux Organisations — Option SISR</div>
+            <div class="parcours-place">Schola Nova, Paris 19ᵉ &nbsp;·&nbsp; <span style="color:var(--accent);">Repasse en candidat libre session 2026</span></div>
+            <div class="parcours-desc">Administration systèmes &amp; réseaux, virtualisation, sécurité, gestion de parc, mode projet.</div>
+          </div>
+
+          <div class="parcours-item reveal">
+            <div class="parcours-period">2023</div>
+            <div class="parcours-title">Baccalauréat Général</div>
+            <div class="parcours-place">Lycée Voltaire, Paris 11ᵉ</div>
+          </div>
+
+          <div class="parcours-item reveal">
+            <div class="parcours-period">CERTIFICATIONS</div>
+            <div class="parcours-title">ANSSI Cybersécurité &nbsp;·&nbsp; RGPD</div>
+            <div class="parcours-place">SecNumacadémie (ANSSI) &nbsp;·&nbsp; CNIL</div>
+            <div class="parcours-desc">Bases de la cybersécurité, hygiène informatique, RGPD &amp; données personnelles.</div>
+          </div>
+        </div>
+
+        <!-- ===== EXPÉRIENCES ===== -->
+        <div class="parcours-col">
+          <h3 class="veille-subtitle reveal">Expériences professionnelles</h3>
+
+          <div class="parcours-item reveal">
+            <div class="parcours-period">AOÛT 2023 → AOÛT 2025</div>
+            <div class="parcours-title">Apprenti chef de projet informatique</div>
+            <div class="parcours-place">École Albert De Mun — Paris (Enseignement privé, ~100 salariés)</div>
+            <div class="parcours-desc">
+              <ul>
+                <li>Maintenance du parc informatique &amp; postes utilisateurs (installation, câblage, masterisation)</li>
+                <li>Suivi des stocks et inventaires IT</li>
+                <li>Résolution de +100 tickets GLPI (95% de taux de résolution)</li>
+                <li>Mise en place GLPI 10.x, déploiement FOG Project, administration AD, virtualisation VMware</li>
+                <li>Réception, configuration et distribution du matériel</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="parcours-item reveal" style="border-left-color: var(--text-mute);">
+            <div class="parcours-period">LANGUES</div>
+            <div class="parcours-title">🇫🇷 Français · 🇬🇧 Anglais · 🇪🇸 Espagnol</div>
+            <div class="parcours-desc">Français langue maternelle · Anglais courant · Espagnol intermédiaire.</div>
+          </div>
+
+          <a href="CV-Enzo-Mezair.pdf" download class="parcours-cv-download reveal">⬇ Télécharger mon CV complet (PDF)</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================
+       SECTION : COMPÉTENCES
+       =========================================== -->
+  <section class="section" id="skills">
+    <div class="container">
+      <span class="section-label reveal">Stack</span>
+      <h2 class="section-title reveal">Compétences <span class="accent">techniques</span></h2>
+
+      <div class="skills-grid">
+        <!-- Groupe 1 -->
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title">Systèmes &amp; Réseaux</h3>
+          <div class="skill-tags">
+            <span class="tag">Windows Server 2019</span>
+            <span class="tag">Active Directory</span>
+            <span class="tag">DNS / DHCP</span>
+            <span class="tag">GPO</span>
+            <span class="tag">VMware ESXi</span>
+            <span class="tag">VirtualBox</span>
+            <span class="tag">pfSense</span>
+            <span class="tag">Linux Ubuntu Server</span>
+            <span class="tag">Linux Debian 12 (CLI)</span>
+            <span class="tag">Cisco Packet Tracer</span>
+            <span class="tag">GNS3</span>
+            <span class="tag">PuTTY</span>
+          </div>
+        </div>
+
+        <!-- Groupe 2 -->
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title">Déploiement &amp; Parc</h3>
+          <div class="skill-tags">
+            <span class="tag">FOG Project</span>
+            <span class="tag">PXE Boot</span>
+            <span class="tag">GLPI 10.x</span>
+            <span class="tag">FusionInventory</span>
+            <span class="tag">Microsoft 365</span>
+            <span class="tag">Masterisation</span>
+          </div>
+        </div>
+
+        <!-- Groupe 3 -->
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title">Cybersécurité</h3>
+          <div class="skill-tags">
+            <span class="tag">Analyse de vulnérabilités</span>
+            <span class="tag">CTF (Capture The Flag)</span>
+            <span class="tag">Hack The Box</span>
+            <span class="tag">TryHackMe</span>
+            <span class="tag">Reconnaissance réseau</span>
+            <span class="tag">Élévation de privilèges</span>
+            <span class="tag">Exploitation de failles</span>
+            <span class="tag">NordVPN</span>
+          </div>
+        </div>
+
+        <!-- Groupe 4 -->
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title">Bureautique</h3>
+          <div class="skill-tags">
+            <span class="tag">Python (notions)</span>
+            <span class="tag">Excel</span>
+            <span class="tag">Word</span>
+            <span class="tag">Teams</span>
+            <span class="tag">Outlook</span>
+          </div>
+        </div>
+
+        <!-- Groupe 5 -->
+        <div class="skill-group reveal">
+          <h3 class="skill-group-title">Certifications &amp; Conformité</h3>
+          <div class="skill-tags">
+            <span class="tag">ANSSI Cybersécurité</span>
+            <span class="tag">RGPD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================
+       SECTION : PROJETS
+       =========================================== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <span class="section-label reveal">Réalisations</span>
+      <h2 class="section-title reveal">Mes <span class="accent">projets</span></h2>
+
+      <div class="projects-grid">
+
+        <!-- PROJET 1 -->
+        <article class="project-card reveal">
+          <div class="project-num">// PROJET_01</div>
+          <div class="project-header">
+            <h3 class="project-title">Mise en place GLPI</h3>
+            <span class="project-badge">ITSM · Gestion de parc</span>
+          </div>
+          <p class="project-context">Aucun outil de suivi des demandes ni d'inventaire centralisé.</p>
+          <ul class="project-actions">
+            <li>Installation GLPI 10.x sur Windows Server 2019 / VMware</li>
+            <li>Configuration des catégories, profils utilisateurs et workflows</li>
+            <li>Intégration FusionInventory pour l'inventaire automatisé</li>
+          </ul>
+          <p class="project-result">+100 tickets tracés, inventaire parc automatisé</p>
+          <p class="project-stack">GLPI 10.x · Windows Server 2019 · VMware · FusionInventory</p>
+          <p class="project-place">École Albert De Mun (en production réelle)</p>
+        </article>
+
+        <!-- PROJET 2 -->
+        <article class="project-card reveal">
+          <div class="project-num">// PROJET_02</div>
+          <div class="project-header">
+            <h3 class="project-title">Déploiement FOG Project</h3>
+            <span class="project-badge">Déploiement · Clonage</span>
+          </div>
+          <p class="project-context">Déploiement manuel = 1 semaine par rentrée.</p>
+          <ul class="project-actions">
+            <li>Mise en place serveur FOG sur Linux Ubuntu</li>
+            <li>Création d'images maîtres par classe / profil</li>
+            <li>Configuration boot PXE et migration Windows 10 → 11</li>
+          </ul>
+          <p class="project-result">~50 postes déployés en ½ journée (gain 80%)</p>
+          <p class="project-stack">FOG Project · Linux Ubuntu · PXE · DHCP · Windows 10/11</p>
+          <p class="project-place">École Albert De Mun (en production réelle)</p>
+        </article>
+
+        <!-- PROJET 3 -->
+        <article class="project-card reveal">
+          <div class="project-num">// PROJET_03</div>
+          <div class="project-header">
+            <h3 class="project-title">Active Directory</h3>
+            <span class="project-badge">Administration · Identités</span>
+          </div>
+          <p class="project-context">Formation BTS SIO – gestion centralisée des identités.</p>
+          <ul class="project-actions">
+            <li>Création d'un domaine et structuration des OU</li>
+            <li>Création de comptes utilisateurs avec droits différenciés</li>
+            <li>Déploiement de GPO sécurité (mots de passe, restrictions)</li>
+          </ul>
+          <p class="project-result">Environnement AD fonctionnel, comptes centralisés, GPO déployées</p>
+          <p class="project-stack">Windows Server 2019 · AD DS · DNS · GPO · VMware</p>
+        </article>
+
+        <!-- PROJET 4 -->
+        <article class="project-card reveal">
+          <div class="project-num">// PROJET_04</div>
+          <div class="project-header">
+            <h3 class="project-title">Virtualisation VMware</h3>
+            <span class="project-badge">Virtualisation · Infrastructure</span>
+          </div>
+          <p class="project-context">Environnements de test isolés pour héberger les services.</p>
+          <ul class="project-actions">
+            <li>Création de VMs Windows Server / Linux</li>
+            <li>Configuration de réseaux virtuels et snapshots</li>
+            <li>Transfert et intégration vers le serveur de l'école</li>
+          </ul>
+          <p class="project-result">Infrastructure virtualisée, snapshots systématiques avant interventions</p>
+          <p class="project-stack">VMware ESXi · vSphere Client · Windows Server 2019 · Linux Debian</p>
+        </article>
+
+        <!-- PROJET 5 -->
+        <article class="project-card reveal">
+          <div class="project-num">// PROJET_05</div>
+          <div class="project-header">
+            <h3 class="project-title">pfSense</h3>
+            <span class="project-badge">Sécurité · Réseau</span>
+          </div>
+          <p class="project-context">Absence de segmentation réseau – exercice pratique.</p>
+          <ul class="project-actions">
+            <li>Installation pfSense 2.7 en environnement virtualisé</li>
+            <li>Création de règles WAN / LAN et filtrage trafic</li>
+            <li>Mise en place du contrôle d'accès internet</li>
+          </ul>
+          <p class="project-result">Réseau segmenté, trafic filtré, accès maîtrisé</p>
+          <p class="project-stack">pfSense 2.7 · NAT · WAN/LAN · VLAN</p>
+        </article>
+
+        <!-- PROJET 6 -->
+        <article class="project-card reveal">
+          <div class="project-num">// PROJET_06</div>
+          <div class="project-header">
+            <h3 class="project-title">Site Portfolio (ce site)</h3>
+            <span class="project-badge">Présence en ligne · Mode projet</span>
+          </div>
+          <p class="project-context">Épreuve E5 BTS SIO – présence en ligne professionnelle.</p>
+          <ul class="project-actions">
+            <li>Conception de l'arborescence et structuration du contenu</li>
+            <li>Rédaction des textes et valorisation des projets</li>
+            <li>Pilotage de la réalisation technique (assistance externe pour le développement)</li>
+            <li>Configuration de l'hébergement GitHub Pages</li>
+            <li>Rédaction des mentions légales conformes RGPD</li>
+          </ul>
+          <p class="project-result">Portfolio public, indexable, conforme RGPD</p>
+          <p class="project-stack">GitHub Pages · RGPD · Mode projet</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================
+       SECTION : TABLEAU DE SYNTHÈSE (Annexe VI-1)
+       =========================================== -->
+  <section class="section" id="synthese">
+    <div class="container">
+      <span class="section-label reveal">Annexe VI-1</span>
+      <h2 class="section-title reveal">Tableau de <span class="accent">synthèse</span></h2>
+
+      <div class="synth-intro reveal">
+        <p>Conformément au <strong>référentiel BTS SIO 2026</strong>, ce tableau récapitule mes réalisations professionnelles et leur correspondance avec les <strong>6 compétences du Bloc 1</strong> « Support et mise à disposition de services informatiques ». Les compétences techniques spécifiques au Bloc 2 SISR sont détaillées dans la section <a href="#projects">Projets</a>.</p>
+      </div>
+
+      <!-- En-tête candidat -->
+      <div class="synth-header reveal">
+        <div><span class="key">NOM / Prénom :</span>MEZAIR Enzo</div>
+        <div><span class="key">N° candidat :</span>[À compléter]</div>
+        <div><span class="key">Centre de formation :</span>Candidat libre</div>
+        <div><span class="key">Option :</span>☒ SISR &nbsp;&nbsp;☐ SLAM</div>
+        <div><span class="key">Session :</span>2026</div>
+        <div><span class="key">URL portfolio :</span><a href="https://enzomezair.github.io" target="_blank">enzomezair.github.io</a></div>
+      </div>
+
+      <!-- Tableau -->
+      <div class="synth-table-wrap reveal">
+        <table class="synth-table">
+          <thead>
+            <tr>
+              <th style="min-width: 280px;">Réalisation professionnelle</th>
+              <th style="min-width: 130px;">Période</th>
+              <th title="C1 : Recenser ressources, exploiter référentiels, gérer habilitations, continuité, sauvegardes">C1<br/>Patrimoine</th>
+              <th title="C2 : Collecter/suivre/orienter demandes, traiter incidents réseau, système, applicatifs">C2<br/>Incidents</th>
+              <th title="C3 : Valoriser image, référencer services en ligne, faire évoluer site web">C3<br/>Présence</th>
+              <th title="C4 : Analyser objectifs, planifier, évaluer indicateurs de suivi">C4<br/>Projet</th>
+              <th title="C5 : Tests d'intégration/acceptation, déployer, accompagner utilisateurs">C5<br/>Service</th>
+              <th title="C6 : Environnement d'apprentissage, veille, identité pro, projet pro">C6<br/>Dev pro</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- Section 1 : Formation -->
+            <tr class="section-row"><td colspan="8">// Réalisations en cours de formation</td></tr>
+
+            <tr>
+              <td>
+                <div class="project-name">Active Directory</div>
+                <div class="project-docs">Schéma OU · Captures GPO · Procédure installation</div>
+              </td>
+              <td><span class="period">Formation</span></td>
+              <td class="check">☒</td>
+              <td class="uncheck">☐</td>
+              <td class="uncheck">☐</td>
+              <td class="check">☒</td>
+              <td class="check">☒</td>
+              <td class="uncheck">☐</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="project-name">Virtualisation VMware</div>
+                <div class="project-docs">Schéma infra · Captures vSphere · Procédure snapshots</div>
+              </td>
+              <td><span class="period">Formation</span></td>
+              <td class="check">☒</td>
+              <td class="uncheck">☐</td>
+              <td class="uncheck">☐</td>
+              <td class="check">☒</td>
+              <td class="uncheck">☐</td>
+              <td class="uncheck">☐</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="project-name">pfSense</div>
+                <div class="project-docs">Schéma réseau · Captures règles WAN/LAN</div>
+              </td>
+              <td><span class="period">Formation</span></td>
+              <td class="check">☒</td>
+              <td class="uncheck">☐</td>
+              <td class="uncheck">☐</td>
+              <td class="uncheck">☐</td>
+              <td class="uncheck">☐</td>
+              <td class="uncheck">☐</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="project-name">Site Portfolio professionnel</div>
+                <div class="project-docs">Code source GitHub · Captures site · Mentions légales RGPD</div>
+              </td>
+              <td><span class="period">Formation</span></td>
+              <td class="uncheck">☐</td>
+              <td class="uncheck">☐</td>
+              <td class="check">☒</td>
+              <td class="check">☒</td>
+              <td class="uncheck">☐</td>
+              <td class="check">☒</td>
+            </tr>
+
+            <!-- Section 2 : 1ère année pro -->
+            <tr class="section-row"><td colspan="8">// Réalisations en milieu professionnel — 1ʳᵉ année</td></tr>
+
+            <tr>
+              <td>
+                <div class="project-name">Mise en place GLPI 10.x — Ticketing &amp; inventaire</div>
+                <div class="project-docs">Cahier des charges · Procédure d'installation · Captures interface · Statistiques tickets</div>
+              </td>
+              <td><span class="period">28/08/2023<br/>au 31/08/2024</span></td>
+              <td class="check">☒</td>
+              <td class="check">☒</td>
+              <td class="uncheck">☐</td>
+              <td class="check">☒</td>
+              <td class="check">☒</td>
+              <td class="uncheck">☐</td>
+            </tr>
+
+            <!-- Section 3 : 2ème année pro -->
+            <tr class="section-row"><td colspan="8">// Réalisations en milieu professionnel — 2ᵉ année</td></tr>
+
+            <tr>
+              <td>
+                <div class="project-name">Déploiement FOG Project — Clonage automatisé</div>
+                <div class="project-docs">Procédure PXE · Image maître · Planning rentrée · Comparatif gain de temps</div>
+              </td>
+              <td><span class="period">01/09/2024<br/>au 10/08/2025</span></td>
+              <td class="check">☒</td>
+              <td class="uncheck">☐</td>
+              <td class="uncheck">☐</td>
+              <td class="check">☒</td>
+              <td class="check">☒</td>
+              <td class="uncheck">☐</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="synth-legend reveal">
+        <span><span class="check-icon">☒</span> Compétence couverte par la réalisation</span>
+        <span>☐ Compétence non couverte</span>
+        <span>// Survolez les en-têtes pour voir le détail de chaque compétence</span>
+      </div>
+
+      <a href="Tableau-Synthese-E5-Enzo-Mezair.xlsx" download class="synth-download reveal">
+        ⬇ Télécharger le tableau officiel (.xlsx)
+      </a>
+    </div>
+  </section>
+
+  <!-- ===========================================
+       SECTION : VEILLE TECHNOLOGIQUE
+       =========================================== -->
+  <section class="section" id="veille">
+    <div class="container">
+      <span class="section-label reveal">Compétence C6</span>
+      <h2 class="section-title reveal">Veille <span class="accent">technologique</span></h2>
+
+      <p class="veille-intro reveal">
+        Mon sujet de veille technologique principal est <strong>l'évolution des stratégies de sauvegarde face à la menace ransomware</strong>, autour de la <strong>règle du 3-2-1</strong> et de ses évolutions récentes (3-2-1-1-0, sauvegardes immuables). Je suis ce sujet <strong>depuis le début de ma formation BTS SIO en septembre 2023</strong>, ce qui m'a permis d'observer en direct le passage du modèle classique 3-2-1 vers des modèles renforcés, sous la pression des attaques ransomware sur les collectivités, hôpitaux et établissements scolaires français.
+      </p>
+
+      <!-- Stats de la veille -->
+      <div class="veille-stats reveal">
+        <div class="veille-stat"><div class="num">2+ ans</div><div class="label">de veille active</div></div>
+        <div class="veille-stat"><div class="num">~15</div><div class="label">sources suivies</div></div>
+        <div class="veille-stat"><div class="num">5 min/j</div><div class="label">temps quotidien</div></div>
+        <div class="veille-stat"><div class="num">3</div><div class="label">projets impactés</div></div>
+      </div>
+
+      <!-- ===== Méthodologie ===== -->
+      <h3 class="veille-subtitle reveal">Méthodologie</h3>
+      <div class="veille-grid">
+
+        <div class="veille-card reveal">
+          <h3>Objectifs</h3>
+          <ul>
+            <li>Maîtriser les <strong>fondamentaux du 3-2-1</strong> et leurs évolutions</li>
+            <li>Comprendre les <strong>menaces actuelles</strong> (ransomware, attaques sur les sauvegardes)</li>
+            <li>Connaître les <strong>recommandations ANSSI</strong> et bonnes pratiques métier</li>
+            <li>Identifier les <strong>technologies clés</strong> (immuabilité, WORM, air-gap)</li>
+            <li>Appliquer ces principes <strong>à mes projets d'infrastructure</strong></li>
+          </ul>
+        </div>
+
+        <div class="veille-card reveal">
+          <h3>Outils &amp; organisation</h3>
+          <ul>
+            <li><strong>Feedly</strong> <span class="desc">agrégateur RSS pour mes flux principaux</span></li>
+            <li><strong>Newsletters</strong> <span class="desc">CERT-FR, ANSSI, LeMagIT (hebdomadaire)</span></li>
+            <li><strong>Comptes X / LinkedIn</strong> <span class="desc">@ANSSI_FR, @CertFR, comptes Veeam/Synology</span></li>
+            <li><strong>Notes personnelles</strong> <span class="desc">fiche synthèse mise à jour à chaque évolution</span></li>
+          </ul>
+        </div>
+
+        <div class="veille-card reveal">
+          <h3>Fréquence &amp; restitution</h3>
+          <ul>
+            <li><strong>Quotidien</strong> <span class="desc">5–10 min de scan rapide</span></li>
+            <li><strong>Hebdomadaire</strong> <span class="desc">lecture d'1 article de fond</span></li>
+            <li><strong>Mensuel</strong> <span class="desc">mise à jour de ma fiche synthèse</span></li>
+            <li><strong>Sur incident</strong> <span class="desc">veille immédiate lors d'attaques médiatisées</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- ===== CHRONOLOGIE — CONTEXTE HISTORIQUE ===== -->
+      <h3 class="veille-subtitle reveal">Contexte historique (10 dernières années)</h3>
+      <p class="veille-intro reveal" style="margin-bottom:24px;">
+        Avant de détailler ma veille active, voici les <strong>grandes étapes</strong> qui ont transformé la sauvegarde d'une simple bonne pratique en <strong>pilier de la cybersécurité</strong>.
+      </p>
+
+      <div class="veille-timeline reveal">
+
+        <div class="timeline-item">
+          <div class="timeline-date">2013 – 2016</div>
+          <div class="timeline-title">Émergence des ransomwares modernes (CryptoLocker, Locky)</div>
+          <div class="timeline-content">
+            Apparition des premières familles de <strong>ransomwares chiffrants à grande échelle</strong>. La règle <strong>3-2-1</strong>, héritée du monde de la photographie (Peter Krogh, années 2000), devient une référence en entreprise. Mais elle reste mal appliquée : sauvegardes souvent uniques, sur le même site, jamais testées.
+          </div>
+          <span class="timeline-source">Bleeping Computer · ZDNet</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">MAI 2017</div>
+          <div class="timeline-title">WannaCry — l'électrochoc mondial</div>
+          <div class="timeline-content">
+            En 48 h, <strong>plus de 200 000 ordinateurs</strong> dans 150 pays sont chiffrés (NHS britannique, Renault, Telefónica). C'est le déclic mondial : la sauvegarde devient un sujet <strong>de direction</strong>, plus seulement d'admin sys. L'<strong>ANSSI publie ses premiers guides</strong> dédiés à la résilience face aux rançongiciels.
+          </div>
+          <span class="timeline-source">ANSSI · CERT-FR · presse internationale</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2019 – 2020</div>
+          <div class="timeline-title">Pro-isation des groupes ransomware (Ryuk, REvil, Conti)</div>
+          <div class="timeline-content">
+            Les attaques deviennent <strong>ciblées et professionnelles</strong> (Big Game Hunting). Les attaquants prennent le temps d'identifier et de <strong>détruire les sauvegardes</strong> avant de chiffrer la production. La règle 3-2-1 montre ses limites : si la sauvegarde est accessible depuis le réseau compromis, elle est chiffrée aussi.
+          </div>
+          <span class="timeline-source">CERT-FR · The Record · LeMagIT</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2020 – 2022</div>
+          <div class="timeline-title">COVID, télétravail &amp; vagues d'attaques sur les hôpitaux français</div>
+          <div class="timeline-content">
+            Explosion des attaques en France : <strong>CHU de Rouen (2019), Dax, Villefranche-sur-Saône, Corbeil-Essonnes (2022)</strong>… Les hôpitaux paient ou rebâtissent leur SI. L'État monte en puissance via <strong>cyber.gouv.fr</strong> et le plan <strong>France Relance Cybersécurité</strong>. Les notions d'<strong>immuabilité</strong> et de <strong>WORM</strong> commencent à émerger côté éditeurs (Veeam, Cohesity, Rubrik).
+          </div>
+          <span class="timeline-source">CERT-FR · LeMagIT · cyber.gouv.fr</span>
+        </div>
+
+      </div>
+
+      <!-- ===== CHRONOLOGIE — MA VEILLE ACTIVE ===== -->
+      <h3 class="veille-subtitle reveal">Ma veille active (depuis sept. 2023)</h3>
+      <p class="veille-intro reveal" style="margin-bottom:24px;">
+        À partir de mon entrée en BTS SIO et de mon apprentissage à l'École Albert De Mun, ma veille devient <strong>continue et structurée</strong>, alimentée chaque semaine par mes flux RSS et newsletters.
+      </p>
+
+      <div class="veille-timeline reveal">
+
+        <div class="timeline-item">
+          <div class="timeline-date">SEPTEMBRE 2023</div>
+          <div class="timeline-title">Découverte du 3-2-1 en formation + application au projet GLPI</div>
+          <div class="timeline-content">
+            Démarrage de ma formation BTS SIO + apprentissage à l'École Albert De Mun. Première découverte structurée du principe : <strong>3 copies, 2 supports, 1 hors site</strong>. <strong>Application immédiate</strong> à la sauvegarde de la base GLPI mise en production : dump MySQL quotidien + export hebdomadaire vers NAS.
+          </div>
+          <span class="timeline-source">Cours BTS SIO · Documentation ANSSI · Doc GLPI</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">FIN 2023 – DÉBUT 2024</div>
+          <div class="timeline-title">Suivi des attaques sur les établissements scolaires &amp; collectivités</div>
+          <div class="timeline-content">
+            Veille active sur les attaques touchant <strong>écoles, lycées, mairies, hôpitaux</strong> en France. Constat répété dans les retours d'incident publiés par le <strong>CERT-FR</strong> : les sauvegardes sont visées <strong>en premier</strong>. Prise de conscience que mes sauvegardes GLPI accessibles depuis l'AD sont vulnérables si un compte admin est compromis.
+          </div>
+          <span class="timeline-source">CERT-FR · LeMagIT · Bleeping Computer</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">COURANT 2024</div>
+          <div class="timeline-title">Apparition du modèle 3-2-1-1-0 dans ma veille</div>
+          <div class="timeline-content">
+            Découverte de l'évolution popularisée par <strong>Veeam</strong> et reprise dans les recommandations métier :
+            <br/>▸ <strong>+1</strong> copie <strong>immuable ou hors ligne</strong> (résistance ransomware)
+            <br/>▸ <strong>+0</strong> erreur de restauration (sauvegardes <strong>testées régulièrement</strong>)
+            <br/>Cette évolution change ma vision : une sauvegarde non testée n'est qu'une <strong>présomption</strong> de sauvegarde.
+          </div>
+          <span class="timeline-source">Blog Veeam · NetApp · Synology · LeMagIT</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">FIN 2024</div>
+          <div class="timeline-title">Approfondissement : immuabilité, WORM, air-gap</div>
+          <div class="timeline-content">
+            Lectures techniques sur les <strong>technologies d'immuabilité</strong> : Object Lock (S3, MinIO), volumes WORM, snapshots immuables Synology, <strong>air-gap physique vs logique</strong>. Compréhension des modèles à <strong>rétention non modifiable</strong> qui empêchent même un administrateur compromis de supprimer les sauvegardes.
+          </div>
+          <span class="timeline-source">Documentation AWS S3 Object Lock · Synology · MinIO</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2025</div>
+          <div class="timeline-title">Renforcement réglementaire — NIS2 &amp; recommandations ANSSI</div>
+          <div class="timeline-content">
+            Suivi de la <strong>transposition de la directive NIS2</strong> en droit français : élargissement du périmètre des entités essentielles et importantes, obligations renforcées sur la résilience (donc les sauvegardes). L'<strong>ANSSI</strong> publie régulièrement des guides de durcissement. La sauvegarde devient une <strong>obligation légale</strong> pour de nombreuses structures, dont les établissements d'enseignement.
+          </div>
+          <span class="timeline-source">ANSSI · cyber.gouv.fr · CERT-FR</span>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2025 – 2026</div>
+          <div class="timeline-title">Capitalisation &amp; application opérationnelle à mes projets</div>
+          <div class="timeline-content">
+            Synthèse de plus de 2 ans de veille dans une <strong>fiche de recommandations personnelle</strong> appliquée à mes projets : sauvegarde GLPI (export + dump + copie hors site), System State AD, snapshots VMware (<strong>≠ sauvegarde</strong>, point clé !), images maîtres FOG conservées en plusieurs versions sur support déconnecté. <strong>Préparation à la défense orale E5</strong> sur ce sujet.
+          </div>
+          <span class="timeline-source">Synthèse personnelle · Notes capitalisées</span>
+        </div>
+
+      </div>
+
+      <!-- ===== Sources ===== -->
+      <h3 class="veille-subtitle reveal">Sources surveillées</h3>
+      <div class="veille-grid">
+
+        <div class="veille-card reveal">
+          <h3>Institutionnelles</h3>
+          <ul>
+            <li><a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener">CERT-FR</a> <span class="desc">alertes ransomware, bulletins de sécurité</span></li>
+            <li><a href="https://cyber.gouv.fr/" target="_blank" rel="noopener">ANSSI — cyber.gouv.fr</a> <span class="desc">guides de durcissement, recommandations sauvegarde</span></li>
+            <li><a href="https://www.cnil.fr/" target="_blank" rel="noopener">CNIL</a> <span class="desc">sauvegardes &amp; RGPD (intégrité, disponibilité)</span></li>
+          </ul>
+        </div>
+
+        <div class="veille-card reveal">
+          <h3>Médias spécialisés</h3>
+          <ul>
+            <li><strong>LeMagIT</strong> <span class="desc">attaques ransomware en France &amp; analyses</span></li>
+            <li><strong>ZDNet France</strong> <span class="desc">actualité cybersécurité grand public</span></li>
+            <li><strong>Bleeping Computer</strong> <span class="desc">ransomwares EN, retours techniques détaillés</span></li>
+            <li><strong>The Record (Recorded Future)</strong> <span class="desc">incidents cyber dans le monde</span></li>
+          </ul>
+        </div>
+
+        <div class="veille-card reveal">
+          <h3>Éditeurs &amp; communautés</h3>
+          <ul>
+            <li><strong>Blog Veeam</strong> <span class="desc">référence sur le 3-2-1-1-0, retours d'expérience</span></li>
+            <li><strong>Blog Synology</strong> <span class="desc">sauvegardes NAS, immuabilité</span></li>
+            <li><strong>r/sysadmin</strong> <span class="desc">retours terrain sur les stratégies de sauvegarde</span></li>
+            <li><strong>Microsoft Tech Community</strong> <span class="desc">sauvegarde AD, Azure Backup, M365</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- ===== Axes thématiques ===== -->
+      <h3 class="veille-subtitle reveal">Axes de veille suivis</h3>
+      <div class="veille-themes reveal">
+        <span class="veille-theme"><span class="icon">💾</span>Règle 3-2-1 classique</span>
+        <span class="veille-theme"><span class="icon">🛡</span>Évolution 3-2-1-1-0 (Veeam)</span>
+        <span class="veille-theme"><span class="icon">🔒</span>Sauvegardes immuables (WORM, Object Lock)</span>
+        <span class="veille-theme"><span class="icon">🔌</span>Air-gap physique &amp; logique</span>
+        <span class="veille-theme"><span class="icon">🦠</span>Ransomwares ciblant les backups</span>
+        <span class="veille-theme"><span class="icon">📸</span>Snapshots ≠ sauvegardes</span>
+        <span class="veille-theme"><span class="icon">☁</span>Sauvegardes cloud (Azure Backup, S3)</span>
+        <span class="veille-theme"><span class="icon">✅</span>Tests de restauration (PRA / PCA)</span>
+        <span class="veille-theme"><span class="icon">⚖</span>NIS2 &amp; obligations légales</span>
+      </div>
+
+      <!-- ===== Synthèse 2026 ===== -->
+      <h3 class="veille-subtitle reveal">Synthèse 2026 — fruit de 2 ans de veille</h3>
+      <div class="veille-example reveal">
+        <div class="veille-example-meta">
+          <span class="source">Sources : ANSSI · CERT-FR · Veeam · LeMagIT</span>
+          <span>Période : sept. 2023 → 2026</span>
+          <span>Domaine : Sauvegardes &amp; ransomware</span>
+        </div>
+
+        <h4>De la règle 3-2-1 à la règle 3-2-1-1-0 — état de l'art en 2026</h4>
+
+        <div class="veille-example-block">
+          <strong>// Évolution observée durant ma veille</strong>
+          <p>La règle <strong>3-2-1</strong> (3 copies, 2 supports différents, 1 hors site) a été popularisée par le photographe Peter Krogh dans les années 2000. Pendant 20 ans, elle a constitué la référence absolue. Mais entre <strong>2020 et 2024</strong>, la <strong>multiplication des attaques ransomware visant directement les sauvegardes</strong> (CHU, collectivités, écoles) a rendu cette règle insuffisante. Les attaquants chiffrent désormais les backups en ligne <strong>avant</strong> les données de production. C'est ce constat qui a fait émerger le modèle <strong>3-2-1-1-0</strong>, formalisé par Veeam et largement adopté depuis 2023.</p>
+        </div>
+
+        <div class="veille-example-block">
+          <strong>// La règle 3-2-1-1-0 en détail</strong>
+          <p><strong>3</strong> : trois copies des données (production + 2 sauvegardes). <strong>2</strong> : sur deux supports différents (disque + bande, disque + cloud, etc.). <strong>1</strong> : une copie hors site (cloud, second bâtiment, coffre). <strong>+1</strong> : une copie <strong>immuable ou hors ligne</strong> (Object Lock, bande déconnectée, snapshot WORM) — la copie que personne, même compromis, ne peut détruire. <strong>+0</strong> : <strong>zéro erreur</strong> aux tests de restauration, donc des tests RÉGULIERS et documentés.</p>
+        </div>
+
+        <div class="veille-example-block">
+          <strong>// Erreur classique à éviter (point clé appris)</strong>
+          <p>Un <strong>snapshot VMware n'est PAS une sauvegarde</strong> : il dépend du fichier disque source. Si le datastore meurt, le snapshot aussi. Idem pour les snapshots Hyper-V. Une vraie sauvegarde est une <strong>copie indépendante</strong> stockée ailleurs. C'est l'une des confusions les plus fréquentes en entreprise.</p>
+        </div>
+
+        <div class="veille-example-impact">
+          <strong>// Application à mon infrastructure (École Albert De Mun)</strong><br/>
+          GLPI → dump MySQL quotidien + export hebdomadaire sur NAS + copie mensuelle hors site.<br/>
+          Active Directory → System State + sauvegarde NTDS.dit, restauration testée semestriellement.<br/>
+          Images maîtres FOG → conservées en plusieurs versions sur support déconnecté.<br/>
+          VMware → snapshots utilisés UNIQUEMENT avant intervention (jamais comme stratégie de sauvegarde).
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===========================================
+       SECTION : DÉVELOPPEMENT PROFESSIONNEL
+       =========================================== -->
+  <section class="section" id="dev">
+    <div class="container">
+      <span class="section-label reveal">Évolution</span>
+      <h2 class="section-title reveal">Développement <span class="accent">professionnel</span></h2>
+
+      <div class="dev-grid">
+
+        <div class="dev-card reveal">
+          <div class="dev-card-icon">🛡</div>
+          <h3>Certifications</h3>
+          <p>Formations validées en sécurité et conformité.</p>
+          <ul class="cert-list">
+            <li>ANSSI Cybersécurité</li>
+            <li>RGPD</li>
+          </ul>
+        </div>
+
+        <div class="dev-card reveal">
+          <div class="dev-card-icon">📡</div>
+          <h3>Veille technologique</h3>
+          <p>Démarche structurée détaillée dans la section dédiée. <a href="#veille">Voir ma veille →</a></p>
+        </div>
+
+        <div class="dev-card reveal">
+          <div class="dev-card-icon">🎓</div>
+          <h3>Projet professionnel</h3>
+          <p>Poursuite d'études à l'<strong>École HED (Suisse)</strong> pour approfondir mes compétences en infrastructure et sécurité.</p>
+        </div>
+
+        <div class="dev-card reveal">
+          <div class="dev-card-icon">🔗</div>
+          <h3>Réseau professionnel</h3>
+          <p>
+            <a href="https://linkedin.com/in/enzo-mezair-b96121357" target="_blank" rel="noopener noreferrer">
+              linkedin.com/in/enzo-mezair
+            </a>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================
+       SECTION : CONTACT
+       =========================================== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <span class="section-label reveal" style="text-align:center;display:block;">Contact</span>
+      <h2 class="section-title reveal" style="text-align:center;">Prenons <span class="accent">contact</span></h2>
+
+      <div class="contact-box reveal">
+        <p class="contact-message">// Disponible pour échanger sur mon parcours ou mes réalisations.</p>
+
+        <div class="contact-links">
+          <a href="mailto:mezairalipro@gmail.com" class="contact-link">
+            <span class="label">EMAIL_</span>
+            mezairalipro@gmail.com
+          </a>
+          <a href="https://linkedin.com/in/enzo-mezair-b96121357" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span class="label">LINKEDIN_</span>
+            /in/enzo-mezair
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================================
+       SECTION : FOOTER / MENTIONS LÉGALES
+       =========================================== -->
+  <footer class="footer" id="legal">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="name">[ Enzo Mezair ]</div>
+          <div class="role">Technicien Systèmes &amp; Réseaux<br/>BTS SIO SISR · Session 2026</div>
+        </div>
+
+        <div class="legal">
+          <h3>Mentions légales</h3>
+          <p>Conformément à la loi n° 2004-575 du 21 juin 2004 (LCEN).</p>
+          <p><strong>Éditeur :</strong> Enzo Mezair – <a href="mailto:mezairalipro@gmail.com">mezairalipro@gmail.com</a> – Étudiant BTS SIO SISR, candidat libre session 2026.</p>
+          <p><strong>Hébergement :</strong> GitHub, Inc. – 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
+          <p><strong>Propriété intellectuelle :</strong> Tout le contenu est la propriété d'Enzo Mezair. Reproduction interdite sans autorisation.</p>
+          <p><strong>Données personnelles (RGPD) :</strong> Ce site ne collecte aucune donnée personnelle, aucun cookie de suivi. Droit d'accès / rectification : <a href="mailto:mezairalipro@gmail.com">mezairalipro@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © <span id="year"></span> Enzo Mezair · Tous droits réservés <span class="accent">·</span> Built with <span class="accent">&lt;/&gt;</span> &amp; ☕
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===========================================
+       SCRIPTS — vanilla JS uniquement
+       =========================================== -->
+  <script>
+    /* ============================================
+       1. EFFET TYPING SUR LE TITRE HERO
+       ============================================ */
+    (function typing() {
+      const target = document.getElementById('typed');
+      const text = 'Enzo Mezair';
+      let i = 0;
+      function step() {
+        if (i <= text.length) {
+          target.textContent = text.slice(0, i);
+          i++;
+          setTimeout(step, 110);
+        }
+      }
+      setTimeout(step, 600);
+    })();
+
+    /* ============================================
+       2. NAVIGATION MOBILE (hamburger)
+       ============================================ */
+    (function mobileNav() {
+      const toggle = document.querySelector('.nav-toggle');
+      const links = document.getElementById('navLinks');
+      if (!toggle || !links) return;
+
+      toggle.addEventListener('click', () => {
+        const open = links.classList.toggle('open');
+        toggle.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+      });
+
+      // Ferme le menu lors du clic sur un lien
+      links.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          links.classList.remove('open');
+          toggle.classList.remove('open');
+          toggle.setAttribute('aria-expanded', false);
+        });
+      });
+    })();
+
+    /* ============================================
+       3. ANIMATIONS AU SCROLL (IntersectionObserver)
+       ============================================ */
+    (function revealOnScroll() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('visible'));
+        return;
+      }
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+      items.forEach(el => obs.observe(el));
+    })();
+
+    /* ============================================
+       4. ANNÉE DYNAMIQUE FOOTER
+       ============================================ */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ============================================
+       5. NAV ASSOMBRIE AU SCROLL
+       ============================================ */
+    (function navOnScroll() {
+      const nav = document.querySelector('.nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          nav.style.background = 'rgba(10, 12, 15, 0.92)';
+        } else {
+          nav.style.background = 'rgba(10, 12, 15, 0.7)';
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
